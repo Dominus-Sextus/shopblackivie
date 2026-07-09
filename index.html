@@ -1,3 +1,4 @@
+Created - 01/05/26 - Stephen Aggrey - 10324952
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +14,7 @@
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        /* ---------- CORE RESET & VARIABLES ---------- */
+        /* ========== CORE RESET & VARIABLES - 15/05/26 ---------- */
         * {
             margin: 0;
             padding: 0;
@@ -48,7 +49,7 @@
         ::-webkit-scrollbar-track { background: var(--bg-color); }
         ::-webkit-scrollbar-thumb { background: var(--gold-primary); border-radius: 10px; }
 
-        /* ========== REDESIGNED NAVBAR - SMALLER + BLOG LINK ========== */
+        /* ========== NAVBAR - 15/05/26 ========== */
         nav {
             position: fixed;
             top: 0;
@@ -137,7 +138,7 @@
             text-align: center;
         }
 
-        /* Hero Section (unchanged) */
+        /* Hero Section - 15/05/26 */
         header {
             height: 100vh;
             display: flex;
@@ -217,7 +218,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Collection & Product Styles */
+        /* Collection & Product Styles 1 - 15/05/26 */
         .collection {
             padding: 5rem 5%;
             max-width: 1400px;
@@ -241,10 +242,48 @@
             margin: 0 auto;
         }
 
+        /* FIX: Foldable Vault styles - 09/07/26 */
+        .vault-toggle-btn {
+            background: transparent;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 0.8rem 2rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .vault-toggle-btn:hover {
+            background: var(--gold-primary);
+            color: var(--bg-color);
+        }
+        .vault-toggle-btn i {
+            transition: transform 0.3s ease;
+        }
+        .vault-toggle-btn.collapsed i {
+            transform: rotate(-90deg);
+        }
+        .vault-content {
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+            max-height: 0;
+            opacity: 0;
+        }
+        .vault-content.open {
+            max-height: 10000px;
+            opacity: 1;
+        }
+
         .product-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2.5rem;
+            padding-top: 2rem;
         }
 
         .product-card {
@@ -345,7 +384,7 @@
             gap: 10px;
         }
 
-        /* Ivie's Pick Featured Section */
+        /* Ivie's Pick Featured Section - 15/05/26 */
         .ivie-pick-section {
             padding: 3rem 5% 2rem 5%;
             max-width: 1400px;
@@ -427,7 +466,7 @@
         .btn-featured-wa:hover { background: #25D366; color: #050505; }
         .gold-accent { width: 80px; height: 2px; background: var(--gold-primary); margin: 1rem auto 0; opacity: 0.6; }
 
-        /* Modal Styles */
+        /* Modal Styles - 15/05/26 */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0;
@@ -484,7 +523,7 @@
 </head>
 <body>
 
-<!-- ========== REDONE NAVBAR (SMALLER + BLOG LINK ADDED) ========== -->
+<!-- ========== NAVBAR - 15/05/26 ========== -->
 <nav id="navbar">
     <div class="logo serif-text">BLACK IVIE</div>
     <div class="nav-links">
@@ -508,6 +547,7 @@
 <!-- Ivie's Pick Section -->
 <section class="ivie-pick-section">
     <div class="ivie-pick-header">
+        <div class="ivie-pick-badge"> Curated by Black Ivie </div>
         <h2 class="section-title">Ivie's Pick</h2>
         <div class="section-line"></div>
         <p style="font-size: 0.85rem; letter-spacing: 1px; margin-top: 1rem; color: #aaa;">The scents that define raw elegance</p>
@@ -537,14 +577,22 @@
     <div class="gold-accent"></div>
 </section>
 
-<!-- Curated Vault Section -->
+<!-- ========== FIX: CURATED VAULT - NOW FOLDABLE - 09/07/26 ========== -->
 <section class="collection" id="collection">
     <div class="section-header">
         <h2 class="section-title">The Curated Vault</h2>
         <div class="section-line"></div>
         <p class="text-muted" style="font-size: 0.9rem; letter-spacing: 2px; margin-top: 1rem;">DISCOVER YOUR SIGNATURE SCENT</p>
+        <!-- FIX: ADDED - Toggle button for foldable vault -->
+        <button class="vault-toggle-btn" id="vaultToggleBtn">
+            <i class="fas fa-chevron-down"></i> 
+            <span id="vaultToggleText">Show All Fragrances</span>
+        </button>
     </div>
-    <div class="product-grid" id="productGridContainer"></div>
+    <!-- FIX: ADDED - Wrapper for collapsible content -->
+    <div class="vault-content" id="vaultContent">
+        <div class="product-grid" id="productGridContainer"></div>
+    </div>
 </section>
 
 <!-- Cart Modal -->
@@ -573,7 +621,7 @@
     </div>
 </div>
 
-<!-- Social Links -->
+<!-- Social Links - 15/05/26 -->
 <div class="social-links">
     <a href="https://www.instagram.com/perf.umes933?igsh=cmc4ZHltOGYzZmh4&utm_source=qr" class="social-icon" target="_blank"><i class="fab fa-instagram"></i></a>
     <a href="https://www.tiktok.com/@blackvieperfumes?_r=1&_t=ZS-96HK0X55u4r" class="social-icon" target="_blank"><i class="fab fa-tiktok"></i></a>
@@ -586,7 +634,7 @@
 </footer>
 
 <script>
-    // ========== JAVASCRIPT ==========
+    // ========== JAVASCRIPT - 09/07/26 ==========
     const products = [
         { id: "p1", name: "Asad Zanzibar", brand: "Lattafa Pride", price: 620.00, img: "photo_2026-04-06_23-04-33.jpg" },
         { id: "p2", name: "Caramel Cascade", brand: "Paris Corner", price: 550.00, img: "photo_2026-04-06_23-04-51.jpg" },
@@ -601,9 +649,33 @@
     ];
 
     let cart = [];
-    function loadCart() { const stored = localStorage.getItem("blackIvieCart"); cart = stored ? JSON.parse(stored) : []; updateCartUI(); }
-    function saveCart() { localStorage.setItem("blackIvieCart", JSON.stringify(cart)); updateCartUI(); }
-    function updateCartUI() { const countEl = document.getElementById("cartItemCount"); if(countEl) countEl.innerText = cart.reduce((s,i) => s + i.qty, 0); if(document.getElementById("cartItemsContainer")) renderCartModal(); }
+    
+    // FIX: Added error handling to prevent crashes - 09/07/26
+    function loadCart() { 
+        try {
+            const stored = localStorage.getItem("blackIvieCart"); 
+            cart = stored ? JSON.parse(stored) : []; 
+        } catch(e) {
+            cart = [];
+        }
+        updateCartUI(); 
+    }
+    
+    function saveCart() { 
+        try {
+            localStorage.setItem("blackIvieCart", JSON.stringify(cart)); 
+        } catch(e) {
+            // If localStorage fails, just continue - 09/07/26
+        }
+        updateCartUI(); 
+    }
+    
+    function updateCartUI() { 
+        const countEl = document.getElementById("cartItemCount"); 
+        if(countEl) countEl.innerText = cart.reduce((s,i) => s + i.qty, 0); 
+        if(document.getElementById("cartItemsContainer")) renderCartModal(); 
+    }
+    
     window.addToCart = function(product) {
         const existing = cart.find(item => item.id === product.id);
         if(existing) existing.qty += 1;
@@ -611,41 +683,193 @@
         saveCart();
         showToast("Added to vault: " + product.name);
     };
-    function removeFromCart(productId) { const idx = cart.findIndex(i => i.id === productId); if(idx !== -1) { if(cart[idx].qty > 1) cart[idx].qty -= 1; else cart.splice(idx,1); saveCart(); } }
-    function deleteItemCompletely(productId) { cart = cart.filter(i => i.id !== productId); saveCart(); }
-    function getCartTotal() { return cart.reduce((s,i) => s + (i.price * i.qty), 0); }
+    
+    function removeFromCart(productId) { 
+        const idx = cart.findIndex(i => i.id === productId); 
+        if(idx !== -1) { 
+            if(cart[idx].qty > 1) cart[idx].qty -= 1; 
+            else cart.splice(idx,1); 
+            saveCart(); 
+        } 
+    }
+    
+    function deleteItemCompletely(productId) { 
+        cart = cart.filter(i => i.id !== productId); 
+        saveCart(); 
+    }
+    
+    function getCartTotal() { 
+        return cart.reduce((s,i) => s + (i.price * i.qty), 0); 
+    }
+    
     function renderCartModal() {
         const container = document.getElementById("cartItemsContainer");
         if(!container) return;
-        if(cart.length === 0) { container.innerHTML = "<p style='text-align:center; color:#aaa;'>Your vault is empty. Add some fragrances.</p>"; document.getElementById("cartTotal").innerHTML = "Total: ₵ 0.00"; return; }
+        if(cart.length === 0) { 
+            container.innerHTML = "<p style='text-align:center; color:#aaa;'>Your vault is empty. Add some fragrances.</p>"; 
+            document.getElementById("cartTotal").innerHTML = "Total: ₵ 0.00"; 
+            return; 
+        }
         let html = "";
-        cart.forEach(item => { html += `<div class="cart-item"><div class="cart-item-info"><div class="cart-item-name">${escapeHtml(item.name)}</div><div class="cart-item-price">₵ ${item.price.toFixed(2)} × ${item.qty}</div></div><div class="cart-item-actions"><button class="cart-inc" data-id="${item.id}">+</button><button class="cart-dec" data-id="${item.id}">-</button><button class="cart-del" data-id="${item.id}"><i class="fas fa-trash"></i></button></div></div>`; });
+        cart.forEach(item => { 
+            html += `<div class="cart-item"><div class="cart-item-info"><div class="cart-item-name">${escapeHtml(item.name)}</div><div class="cart-item-price">₵ ${item.price.toFixed(2)} × ${item.qty}</div></div><div class="cart-item-actions"><button class="cart-inc" data-id="${item.id}">+</button><button class="cart-dec" data-id="${item.id}">-</button><button class="cart-del" data-id="${item.id}"><i class="fas fa-trash"></i></button></div></div>`; 
+        });
         container.innerHTML = html;
         document.getElementById("cartTotal").innerHTML = `Total: ₵ ${getCartTotal().toFixed(2)}`;
-        document.querySelectorAll('.cart-inc').forEach(btn => { btn.addEventListener('click', () => { const prod = products.find(p => p.id === btn.dataset.id); if(prod) window.addToCart(prod); }); });
-        document.querySelectorAll('.cart-dec').forEach(btn => { btn.addEventListener('click', () => removeFromCart(btn.dataset.id)); });
-        document.querySelectorAll('.cart-del').forEach(btn => { btn.addEventListener('click', () => deleteItemCompletely(btn.dataset.id)); });
+        
+        container.querySelectorAll('.cart-inc').forEach(btn => { 
+            btn.addEventListener('click', function() { 
+                const prod = products.find(p => p.id === this.dataset.id); 
+                if(prod) window.addToCart(prod); 
+            }); 
+        });
+        container.querySelectorAll('.cart-dec').forEach(btn => { 
+            btn.addEventListener('click', function() { 
+                removeFromCart(this.dataset.id); 
+            }); 
+        });
+        container.querySelectorAll('.cart-del').forEach(btn => { 
+            btn.addEventListener('click', function() { 
+                deleteItemCompletely(this.dataset.id); 
+            }); 
+        });
     }
-    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
-    function showToast(msg) { let t = document.createElement('div'); t.innerText = msg; t.style.cssText = 'position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#D4AF37; color:#050505; padding:10px 20px; border-radius:30px; font-size:0.8rem; z-index:3000; font-weight:bold;'; document.body.appendChild(t); setTimeout(() => t.remove(), 2000); }
-    function getCartOrderMessage() { if(cart.length===0) return ""; let list = cart.map(i => i.qty===1 ? i.name : `${i.name} (x${i.qty})`).join(", "); return encodeURIComponent(`Hello Black Ivie I'd like to order these products; ${list}. Thank you`); }
+    
+    function escapeHtml(str) { 
+        return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); 
+    }
+    
+    function showToast(msg) { 
+        let t = document.createElement('div'); 
+        t.innerText = msg; 
+        t.style.cssText = 'position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#D4AF37; color:#050505; padding:10px 20px; border-radius:30px; font-size:0.8rem; z-index:3000; font-weight:bold;'; 
+        document.body.appendChild(t); 
+        setTimeout(() => t.remove(), 2000); 
+    }
+    
+    function getCartOrderMessage() { 
+        if(cart.length===0) return ""; 
+        let list = cart.map(i => i.qty===1 ? i.name : `${i.name} (x${i.qty})`).join(", "); 
+        return encodeURIComponent(`Hello Black Ivie I'd like to order these products; ${list}. Thank you`); 
+    }
+    
     function renderProducts() {
         const container = document.getElementById("productGridContainer");
         if(!container) return;
         let html = "";
-        products.forEach(prod => { const waMsg = encodeURIComponent(`Hello Black Ivie, I want to buy ${prod.name}.`); html += `<div class="product-card"><img src="${prod.img}" alt="${prod.name}" class="product-image" onerror="this.src='https://placehold.co/400x300?text=Black+Ivie'"><span class="product-brand">${prod.brand}</span><h3 class="product-name serif-text">${prod.name}</h3><span class="product-price">₵ ${prod.price.toFixed(2)}</span><div class="button-group"><button class="btn-add add-to-cart" data-id="${prod.id}" data-name="${prod.name}" data-price="${prod.price}" data-img="${prod.img}" data-brand="${prod.brand}"><i class="fas fa-cart-plus"></i> Add to Cart</button><a href="https://wa.me/233551571142?text=${waMsg}" target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a></div></div>`; });
+        products.forEach(prod => { 
+            const waMsg = encodeURIComponent(`Hello Black Ivie, I want to buy ${prod.name}.`); 
+            html += `<div class="product-card"><img src="${prod.img}" alt="${prod.name}" class="product-image" onerror="this.src='https://placehold.co/400x300?text=Black+Ivie'"><span class="product-brand">${prod.brand}</span><h3 class="product-name serif-text">${prod.name}</h3><span class="product-price">₵ ${prod.price.toFixed(2)}</span><div class="button-group"><button class="btn-add add-to-cart" data-id="${prod.id}" data-name="${prod.name}" data-price="${prod.price}" data-img="${prod.img}" data-brand="${prod.brand}"><i class="fas fa-cart-plus"></i> Add to Cart</button><a href="https://wa.me/233551571142?text=${waMsg}" target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a></div></div>`; 
+        });
         container.innerHTML = html;
-                document.querySelectorAll('.add-to-cart').forEach(btn => { btn.addEventListener('click', (e) => { const product = products.find(p => p.id === btn.dataset.id); if(product) window.addToCart(product); }); });
-                document.querySelectorAll('.add-to-cart-featured').forEach(btn => { btn.addEventListener('click', (e) => { const product = products.find(p => p.id === btn.dataset.id); if(product) window.addToCart(product); }); });
+        
+        // FIX: Add event listeners for all Add to Cart buttons - 09/07/26
+        document.querySelectorAll('.add-to-cart').forEach(btn => { 
+            btn.addEventListener('click', function() { 
+                const product = products.find(p => p.id === this.dataset.id); 
+                if(product) window.addToCart(product); 
+            }); 
+        });
+        document.querySelectorAll('.add-to-cart-featured').forEach(btn => { 
+            btn.addEventListener('click', function() { 
+                const product = products.find(p => p.id === this.dataset.id); 
+                if(product) window.addToCart(product); 
+            }); 
+        });
+        
+        // FIX: Reveal animation for product cards - 09/07/26
+        document.querySelectorAll('.product-card').forEach(card => { 
+            setTimeout(() => { 
+                card.classList.add('reveal'); 
+            }, 100); 
+        });
+    }
+    
+    // ========== FIX: Foldable Vault Toggle Function - 09/07/26 ==========
+    function initVaultToggle() {
+        const toggleBtn = document.getElementById('vaultToggleBtn');
+        const vaultContent = document.getElementById('vaultContent');
+        const toggleText = document.getElementById('vaultToggleText');
+        const icon = toggleBtn.querySelector('i');
+        let isOpen = false;
+        
+        // FIX: Set initial state - collapsed by default - 09/07/26
+        vaultContent.classList.remove('open');
+        toggleBtn.classList.add('collapsed');
+        toggleText.textContent = 'Show All Fragrances';
+        
+        toggleBtn.addEventListener('click', function() {
+            isOpen = !isOpen;
+            if(isOpen) {
+                vaultContent.classList.add('open');
+                toggleBtn.classList.remove('collapsed');
+                toggleText.textContent = 'Hide All Fragrances';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                vaultContent.classList.remove('open');
+                toggleBtn.classList.add('collapsed');
+                toggleText.textContent = 'Show All Fragrances';
+                icon.style.transform = 'rotate(-90deg)';
             }
-            loadCart();
-            window.addEventListener('scroll', () => { const navbar = document.getElementById('navbar'); if(window.scrollY > 50) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled'); });
-            document.getElementById('cartBtn').addEventListener('click', () => { document.getElementById('cartModal').classList.add('active'); });
-            document.getElementById('closeCartBtn').addEventListener('click', () => { document.getElementById('cartModal').classList.remove('active'); });
-            document.getElementById('openReviewsBtn').addEventListener('click', () => { document.getElementById('reviewModal').classList.add('active'); });
-            document.getElementById('closeReviewBtn').addEventListener('click', () => { document.getElementById('reviewModal').classList.remove('active'); });
-            document.getElementById('reviewForm').addEventListener('submit', (e) => { e.preventDefault(); const name = document.getElementById('reviewerName').value; const product = document.getElementById('productBought').value; const text = document.getElementById('reviewText').value; if(name && text) { showToast("Thank you for your review, " + name + "!"); document.getElementById('reviewForm').reset(); document.getElementById('reviewModal').classList.remove('active'); } });
-            document.getElementById('checkoutWhatsAppBtn').addEventListener('click', () => { const msg = getCartOrderMessage(); if(msg) window.open('https://wa.me/233551571142?text=' + msg, '_blank'); else showToast('Your vault is empty!'); });
-            renderProducts();
-            document.querySelectorAll('.product-card').forEach(card => { setTimeout(() => { card.classList.add('reveal'); }, 100); });
-        </script>
+        });
+    }
+    
+    // ========== INITIALIZE EVERYTHING - 09/07/26 ==========
+    loadCart();
+    renderProducts();
+    initVaultToggle();
+    
+    // Navbar scroll effect - 09/07/26
+    window.addEventListener('scroll', () => { 
+        const navbar = document.getElementById('navbar'); 
+        if(window.scrollY > 50) navbar.classList.add('scrolled'); 
+        else navbar.classList.remove('scrolled'); 
+    });
+    
+    // Cart modal controls - 15/05/26
+    document.getElementById('cartBtn').addEventListener('click', () => { 
+        document.getElementById('cartModal').classList.add('active'); 
+    });
+    document.getElementById('closeCartBtn').addEventListener('click', () => { 
+        document.getElementById('cartModal').classList.remove('active'); 
+    });
+    window.addEventListener('click', (e) => { 
+        if(e.target === document.getElementById('cartModal')) {
+            document.getElementById('cartModal').classList.remove('active'); 
+        }
+    });
+    
+    // Reviews modal controls - 15/05/26
+    document.getElementById('openReviewsBtn').addEventListener('click', () => { 
+        document.getElementById('reviewModal').classList.add('active'); 
+    });
+    document.getElementById('closeReviewBtn').addEventListener('click', () => { 
+        document.getElementById('reviewModal').classList.remove('active'); 
+    });
+    window.addEventListener('click', (e) => { 
+        if(e.target === document.getElementById('reviewModal')) {
+            document.getElementById('reviewModal').classList.remove('active'); 
+        }
+    });
+    
+    // Review form submit - 15/05/26
+    document.getElementById('reviewForm').addEventListener('submit', (e) => { 
+        e.preventDefault(); 
+        const name = document.getElementById('reviewerName').value; 
+        const text = document.getElementById('reviewText').value; 
+        if(name && text) { 
+            showToast("Thank you for your review, " + name + "!"); 
+            document.getElementById('reviewForm').reset(); 
+            document.getElementById('reviewModal').classList.remove('active'); 
+        } 
+    });
+    
+    // WhatsApp checkout - 09/07/26
+    document.getElementById('checkoutWhatsAppBtn').addEventListener('click', () => { 
+        const msg = getCartOrderMessage(); 
+        if(msg) window.open('https://wa.me/233551571142?text=' + msg, '_blank'); 
+        else showToast('Your vault is empty!'); 
+    });
+</script>
+</body>
+</html>
